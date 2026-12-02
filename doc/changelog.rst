@@ -3,6 +3,22 @@
 Changelog
 =========
 
+7.15.0 (unreleased)
+-------------------
+
+Changes
+~~~~~~~
+
+- heyoka.py now requires version 7.15.0 of the
+  heyoka C++ library
+  (`#291 <https://github.com/bluescarni/heyoka.py/pull/291>`__).
+
+Fix
+~~~
+
+- Fix compilation failures with fmt >= 12.2, whose ``fmt/core.h`` header no longer provides ``fmt::format()``
+  (`#291 <https://github.com/bluescarni/heyoka.py/pull/291>`__).
+
 7.14.1 (2026-11-25)
 -------------------
 
