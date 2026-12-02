@@ -3,6 +3,16 @@
 Changelog
 =========
 
+7.15.0 (unreleased)
+-------------------
+
+Changes
+~~~~~~~
+
+- heyoka.py now requires version 7.15.0 of the
+  heyoka C++ library
+  (`#291 <https://github.com/bluescarni/heyoka.py/pull/291>`__).
+
 7.14.1 (2026-11-25)
 -------------------
 
