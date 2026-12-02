@@ -19,7 +19,7 @@
 #include <boost/align/is_aligned.hpp>
 #include <boost/numeric/conversion/cast.hpp>
 
-#include <fmt/core.h>
+#include <fmt/format.h>
 
 #include <pybind11/numpy.h>
 #include <pybind11/pybind11.h>
