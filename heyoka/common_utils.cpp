@@ -100,19 +100,16 @@ bool is_npy_array_carray(const py::array &arr, const bool writeable)
 namespace detail
 {
 
-bool with_pybind11_eh_impl()
+// NOTE: this must be invoked from within a catch block. It delegates to the same logic pybind11 uses to translate
+// exceptions thrown by bound functions. This sets the Python error flag in all cases.
+//
+// NOTE: py::detail::try_translate_exceptions() is not part of pybind11's public API. It exists with the semantics we
+// rely on (module-local translators first, then the global ones, then a SystemError fallback, with the translators list
+// locked on free-threaded builds) in all pybind11 versions from 3.0.0 to 3.1.0. When bumping the supported pybind11
+// versions, we need to check that it still exists and behaves as expected.
+void with_pybind11_eh_impl()
 {
-    auto &local_exception_translators = py::detail::get_local_internals().registered_exception_translators;
-    if (py::detail::apply_exception_translators(local_exception_translators)) {
-        return true;
-    }
-    auto &exception_translators = py::detail::get_internals().registered_exception_translators;
-    if (py::detail::apply_exception_translators(exception_translators)) {
-        return true;
-    }
-
-    PyErr_SetString(PyExc_SystemError, "Exception escaped from default exception translator!");
-    return true;
+    py::detail::try_translate_exceptions();
 }
 
 } // namespace detail

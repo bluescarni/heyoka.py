@@ -11,7 +11,7 @@ heyoka.py has several Python and C++ dependencies. On the C++ side, heyoka.py de
 * the `heyoka C++ library <https://github.com/bluescarni/heyoka>`__,
   version 7.15.x (**mandatory**),
 * the `Boost <https://www.boost.org/>`__ C++ libraries (**mandatory**),
-* the `{fmt} <https://fmt.dev/latest/index.html>`__ library (**mandatory**),
+* the `{fmt} <https://fmt.dev/latest/index.html>`__ library, version 11.x or 12.x (**mandatory**),
 * the `TBB <https://github.com/oneapi-src/oneTBB>`__ library (**mandatory**),
 * the `mp++ <https://github.com/bluescarni/mppp>`__ library (**mandatory**).
 

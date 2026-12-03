@@ -120,7 +120,8 @@ endif()
 # Find the dependencies.
 
 # fmt.
-find_package(fmt REQUIRED CONFIG)
+# NOTE: keep the supported fmt versions in sync with heyoka.
+find_package(fmt 11...<13 REQUIRED CONFIG)
 message(STATUS "fmt version: ${fmt_VERSION}")
 
 # heyoka.
@@ -174,6 +175,9 @@ endif()
 mark_as_advanced(HEYOKA_PY_INSTALL_PATH)
 
 # pybind11.
+#
+# NOTE: we rely on some pybind11 internals (e.g., py::detail::try_translate_exceptions() in common_utils.cpp). When
+# changing the supported pybind11 versions, check that they still exist and behave as expected.
 find_package(pybind11 3...<4 REQUIRED CONFIG)
 
 # Boost.

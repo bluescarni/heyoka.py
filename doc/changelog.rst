@@ -9,6 +9,8 @@ Changelog
 Changes
 ~~~~~~~
 
+- heyoka.py now requires version 11 or 12 of the fmt library
+  (`#292 <https://github.com/bluescarni/heyoka.py/pull/292>`__).
 - heyoka.py now requires version 7.15.0 of the
   heyoka C++ library
   (`#291 <https://github.com/bluescarni/heyoka.py/pull/291>`__).
@@ -16,6 +18,9 @@ Changes
 Fix
 ~~~
 
+- Fix a potential data race in the translation of C++ exceptions into Python exceptions
+  on free-threaded Python builds
+  (`#292 <https://github.com/bluescarni/heyoka.py/pull/292>`__).
 - Fix compilation failures with fmt >= 12.2, whose ``fmt/core.h`` header no longer provides ``fmt::format()``
   (`#291 <https://github.com/bluescarni/heyoka.py/pull/291>`__).
 
