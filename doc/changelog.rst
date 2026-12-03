@@ -9,6 +9,8 @@ Changelog
 Changes
 ~~~~~~~
 
+- heyoka.py now requires version 11 or 12 of the fmt library
+  (`#292 <https://github.com/bluescarni/heyoka.py/pull/292>`__).
 - heyoka.py now requires version 7.15.0 of the
   heyoka C++ library
   (`#291 <https://github.com/bluescarni/heyoka.py/pull/291>`__).

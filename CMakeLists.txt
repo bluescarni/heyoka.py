@@ -120,7 +120,8 @@ endif()
 # Find the dependencies.
 
 # fmt.
-find_package(fmt REQUIRED CONFIG)
+# NOTE: keep the supported fmt versions in sync with heyoka.
+find_package(fmt 11...<13 REQUIRED CONFIG)
 message(STATUS "fmt version: ${fmt_VERSION}")
 
 # heyoka.
