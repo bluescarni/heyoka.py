@@ -18,6 +18,9 @@ Changes
 Fix
 ~~~
 
+- Fix a potential data race in the translation of C++ exceptions into Python exceptions
+  on free-threaded Python builds
+  (`#292 <https://github.com/bluescarni/heyoka.py/pull/292>`__).
 - Fix compilation failures with fmt >= 12.2, whose ``fmt/core.h`` header no longer provides ``fmt::format()``
   (`#291 <https://github.com/bluescarni/heyoka.py/pull/291>`__).
 
