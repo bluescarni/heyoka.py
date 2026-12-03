@@ -207,7 +207,7 @@ bool is_npy_array_carray(const py::array &, bool = false);
 namespace detail
 {
 
-bool with_pybind11_eh_impl();
+void with_pybind11_eh_impl();
 
 } // namespace detail
 
@@ -232,7 +232,8 @@ bool with_pybind11_eh(const F &f)
         throw;
 #endif
     } catch (...) {
-        return detail::with_pybind11_eh_impl();
+        detail::with_pybind11_eh_impl();
+        return true;
     }
 }
 
